@@ -1,247 +1,178 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE HTML>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-<head>
   <title>Wesley Khademi</title>
+
+  <meta name="author" content="Wesley Khademi">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="src/dist/img/ProfilePic.jpg" type="image/x-icon">
-  <link rel="stylesheet" href="src/dist/css/main.bundle.css">
-  <script src="https://kit.fontawesome.com/4e5a72c756.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <link rel="icon" type="image/png" href="images/crest.png">
 </head>
 
 <body>
-  <section class="hero is-primary">
-    <div class="hero-body">
-      <div class="container">
-        <div class="level">
-          <div class="level-item has-text-centered">
-            <figure class="image is-128x128">
-              <img class="is-rounded" src="src/dist/img/ProfilePic.jpg">
-            </figure>
-          </div>
-        </div>
-        <div class="columns has-text-centered">
-          <div class="column">
-            <h1 class="title is-1">
-              Wesley Khademi
-            </h1>
-          </div>
-        </div>
-        <div class="columns has-text-centered is-mobile">
-          <div class="column is-one-third is-offset-one-third">
-              <nav class="level is-mobile">
-                <div class="level-item has-text-centered">
-                  <div>
-                      <a href="src/dist/docs/WesleyKhademiCV.pdf" class="icon has-text-grey">
-                        <i class="fas fa-file-alt"></i>
-                      </a>
-                  </div>
+  <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+    <tr style="padding:0px">
+      <td style="padding:0px">
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr style="padding:0px">
+            <td style="padding:2.5%;width:63%;vertical-align:middle">
+              <p style="text-align:center">
+                <name>Wesley Khademi</name>
+              </p>
+              <p>
+                I am an incoming Ph.D. student at Oregon State University, where I will be advised by <a href="http://web.engr.oregonstate.edu/~lif/">Fuxin Li</a>.
+              </p>
+              <p>
+                I received my bachelor's degree in Computer Science with a minor in Mathematics from California Polytechnic State University, San Luis Obispo. At Cal Poly, I worked
+                on problems related to self-supervised denoising and novel view synthesis with <a href="https://jonathanventura.github.io">Jonathan Ventura</a> and
+                neural networks for solving PDEs with <a href="https://www.egcharalampidis.com">Stathis Charalampidis</a>.
+              </p>
+              <p style="text-align:center">
+                <a href="mailto:khademiw@oregonstate.edu">Email</a> &nbsp/&nbsp
+                <a href="data/WesleyKhademiCV.pdf">CV</a> &nbsp/&nbsp
+                <a href="https://scholar.google.com/citations?user=fyO3OFcAAAAJ&hl=en">Google Scholar</a> &nbsp/&nbsp
+                <a href="https://github.com/wkhademi">Github</a>
+              </p>
+            </td>
+            <td style="padding:2.5%;width:40%;max-width:40%">
+              <a href="images/ProfilePic.jpg"><img style="width:100%;max-width:100%" alt="profile photo" src="images/ProfilePic.jpg" class="hoverZoomLink"></a>
+            </td>
+          </tr>
+        </tbody></table>
+
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Research</heading>
+              <p>
+                I'm interested in computer vision and machine learning.
+              </p>
+            </td>
+          </tr>
+        </tbody></table>
+
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>News</heading>
+              <p>
+                [05/2021] Our poster "View Synthesis In Casually Captured Scenes Using a Cylindrical Neural Radiance Field
+                With Exposure Compensation" is accepted to SIGGRAPH 2021.
+              </p>
+              <p>
+                [04/2021] I have accepted a Ph.D. offer at Oregon State University.
+              </p>
+              <p>
+                [11/2020] Our paper "Self-Supervised Poisson-Gaussian Denoising" is accepted to WACV 2021.
+              </p>
+            </td>
+          </tr>
+        </tbody></table>
+
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+          <tr onmouseout="synthesis_stop()" onmouseover="synthesis_start()">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <div class="one">
+                <div class="two" id='synthesis_image'>
+                  <video width="100%" height="100%" muted autoplay loop>
+                    <source src="view_synthesis_rooftop.mp4" type="video/mp4">
+                      Your browser does not support this video tag.</video>
                 </div>
-                <div class="level-item has-text-centered">
-                  <div>
-                      <a href="https://github.com/wkhademi" class="icon has-text-grey">
-                        <i class="fab fa-github"></i>
-                      </a>
-                  </div>
-                </div>
-                <div class="level-item has-text-centered">
-                  <div>
-                    <a href="mailto:wkhademi@calpoly.edu" class="icon has-text-grey">
-                      <i class="fas fa-envelope"></i>
-                    </a>
-                  </div>
-                </div>
-                <div class="level-item has-text-centered">
-                  <div>
-                    <a href="https://www.linkedin.com/in/wkhademi" class="icon has-text-grey">
-                      <i class="fab fa-linkedin-in"></i>
-                    </a>
-                  </div>
-                </div>
-              </nav>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+                <img src='images/view_synthesis_rooftop.jpg' width="160">
+              </div>
+              <script type="text/javascript">
+                function synthesis_start() {
+                  document.getElementById('synthesis_image').style.opacity = "1";
+                }
 
-  <section class="section">
-    <div class="container">
-      <h1 class="title">About Me</h1>
-      <hr />
-      <p>I'm an undergraduate student studying Computer Science with a
-         minor in Mathematics at Cal Poly San Luis Obispo. I am currently working
-         on research within the Computer Science department with
-         Professor <a href="http://jventura.net" class="has-text-info">Jonathan Ventura</a>
-         as well as within the Mathematics department with Professor
-         <a href="https://web.calpoly.edu/~echarala/" class="has-text-info">Stathis Charalampidis</a>.
-         My current research interests are in Deep Learning, Computer Vision, and
-         Robotics. I'm particularly interested in 3D computer vision, generative
-         modeling, and unsupervised learning.</p>
-    </div>
-  </section>
+                function synthesis_stop() {
+                  document.getElementById('synthesis_image').style.opacity = "0";
+                }
+                synthesis_stop()
+              </script>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="data/siggraph21posters-14.pdf">
+                <papertitle>View Synthesis In Casually Captured Scenes Using a Cylindrical Neural Radiance Field
+                  With Exposure Compensation</papertitle>
+              </a>
+              <br>
+              <strong>Wesley Khademi</strong>,
+              Jonathan Ventura.
+              <br>
+              <em>SIGGRAPH Posters</em>, 2021
+              <br>
+              <a href="data/siggraph21posters-14.pdf">abstract</a>
+              /
+              <a href="data/SIGGRAPH_Poster">poster</a>
+              <p></p>
+              <p>We extend Neural Radiance Fields (NeRF) with a cylindrical parameterization and learned exposure compensation technique
+                that enables rendering photorealistic novel views of casually captured 360-degree outward facing scenes.</p>
+            </td>
+          </tr>
 
-  <section class="section">
-    <div class="container">
-      <h1 class="title">Research Experience</h1>
-      <hr />
-      <div class="card">
-        <div class="card-content">
-          <div class="content">
-            <p class="title is-4">3D Vision Group</p>
-            <p class="subtitle is-6"><time datetime="2020-9">September 2020</time> - <time datetime="2020-8">Present</time></p>
-          </div>
-          <div class="content">
-            Research in novel view synthesis with Professor
-            <a href="http://jventura.net" class="has-text-info">Jonathan Ventura</a>.
-          </div>
-        </div>
-      </div>
-      <div class="card card-gap">
-        <div class="card-content">
-          <div class="content">
-            <p class="title is-4">Deep Microscopy Group</p>
-            <p class="subtitle is-6"><time datetime="2019-9">September 2019</time> - <time datetime="2020-8">Present</time></p>
-          </div>
-          <div class="content">
-            Research in self-supervised denoising of low-light microscopy and
-            low-dose CT with Professor <a href="http://jventura.net" class="has-text-info">Jonathan Ventura</a>.
-            <br>
-            Our paper was accepted to WACV 2021! <a href="src/dist/docs/SelfSupervisedPoissonGaussianDenoising.pdf" class="has-text-info">Paper</a> |
-            <a href="https://github.com/jonathanventura/self-supervised-poisson-gaussian" class="has-text-info">Code</a>
-          </div>
-        </div>
-      </div>
-      <div class="card card-gap">
-        <div class="card-content">
-          <div class="content">
-            <p class="title is-4">Physics Informed Neural Networks</p>
-            <p class="subtitle is-6"><time datetime="2020-6">June 2020</time> - <time datetime="2020-8">Present</time></p>
-          </div>
-          <div class="content">
-            Research in using neural networks to solve forward and inverse problems involving the
-            nonlinear partial differential equations that model rogue waves with Professor
-            <a href="https://web.calpoly.edu/~echarala/" class="has-text-info">Stathis Charalampidis</a>.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <tr onmouseout="denoising_stop()" onmouseover="denoising_start()">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <div class="one">
+                <div class="two" id='self_supervised_denoising_image'>
+                  <img src='images/Confocal_FISH_clean' width="160"></div>
+                <img src='images/Confocal_FISH_noisy' width="160">
+              </div>
+              <script type="text/javascript">
+                function denoising_start() {
+                  document.getElementById('self_supervised_denoising_image').style.opacity = "1";
+                }
 
-  <section class="section">
-    <div class="container">
-      <h1 class="title">Experience</h1>
-      <hr />
-      <div class="card">
-        <div class="card-content">
-          <div class="media">
-            <div class="media-left">
-              <figure class="image is-48x48">
-                <img src="src/dist/img/daimler_logo.png" alt="Placeholder image">
-              </figure>
-            </div>
-            <div class="media-content">
-              <p class="title is-4">Daimler Trucks - Autonomous Technology Group</p>
-              <p class="subtitle is-6">Software Engineering Intern, <time datetime="2019-6">June 2019</time> - <time
-                  datetime="2019-9">September 2019</time> </p>
-            </div>
-          </div>
-          <div class="content">
-            <p>Developed a motion primitive based local planner for generating
-               real-time feasible trajectories for a tractor-trailer system.</p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">ROS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="card card-gap">
-        <div class="card-content">
-          <div class="media">
-            <div class="media-left">
-              <figure class="image is-48x48">
-                <img src="src/dist/img/ibm_logo.jpg" alt="Placeholder image">
-              </figure>
-            </div>
-            <div class="media-content">
-              <p class="title is-4">IBM</p>
-              <p class="subtitle is-6">Software Developer Intern, <time datetime="2018-6">June 2018</time> - <time
-                  datetime="2018-9">September 2018</time></p>
-            </div>
-          </div>
-          <div class="content">
-            <p>Developed an encryption scheme for translating network data to images
-               that could be used with Convolutional Neural Networks for secure threat analysis.</p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">TensorFlow</span>
-              <span class="tag">Keras</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+                function denoising_stop() {
+                  document.getElementById('self_supervised_denoising_image').style.opacity = "0";
+                }
+                denoising_stop()
+              </script>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="https://openaccess.thecvf.com/content/WACV2021/papers/Khademi_Self-Supervised_Poisson-Gaussian_Denoising_WACV_2021_paper.pdf">
+              <papertitle>Self-Supervised Poisson-Gaussian Denoising</papertitle>
+              </a>
+              <br>
+              <strong>Wesley Khademi</strong>,
+              Sonia Rao,
+              Clare Minnerath,
+              Guy Hagen,
+              Jonathan Ventura.
+              <br>
+              <em>WACV</em>, 2021
+              <br>
+              <a href="https://arxiv.org/abs/2002.09558">arXiv</a>
+              /
+              <a href="https://github.com/jonathanventura/self-supervised-poisson-gaussian">code</a>
+              /
+              <a href="data/self-supervised-poisson-gaussian-denoising.bib">bibtex</a>
+              <p></p>
+              <p>We extend the blindspot model for self-supervised denoising to handle Poisson-Gaussian noise and introduce
+                an improved training scheme that avoids hyperparameters and adapts the denoiser to the test data.</p>
+            </td>
+          </tr>
+        </tbody></table>
 
-  <section class="section">
-    <div class="container">
-      <h1 class="title">Projects</h1>
-      <hr />
-      <div class="card">
-        <div class="card-content">
-          <div class="content">
-            <p class="title is-4">ImageEnhancement</p>
-          </div>
-          <div class="content">
-            TensorFlow implementation of state-of-the-art methods for various
-            image enhancement tasks such as low-light enhancement, super-resolution,
-            and shadow removal. Implementations of CycleGAN, Mask-ShadowGAN, EnlightenGAN,
-            DeShadowNet (WIP), and SRGAN are included. Code can be found
-            <a href="https://github.com/wkhademi/ImageEnhancement" class="has-text-info">here</a>.
-          </div>
-        </div>
-      </div>
-      <div class="card card-gap">
-        <div class="card-content">
-          <div class="content">
-            <p class="title is-4">ImageClassification</p>
-          </div>
-          <div class="content">
-            TensorFlow implementation of an assortment of CNN architectures for
-            image classification. Includes LeNet, AlexNet, VGG-19, ResNet-50, and GoogLeNet.
-            Code can be found
-            <a href="https://github.com/wkhademi/CNN-Architectures-for-Image-Classification" class="has-text-info">here</a>.
-          </div>
-        </div>
-      </div>
-      <div class="card card-gap">
-        <div class="card-content">
-          <div class="content">
-            <p class="title is-4">Autonomous Golf Cart</p>
-          </div>
-          <div class="content">
-            Code developed for Cal Poly Robotics Club's Autonomous Golf Cart project.
-            Implemented ROS nodes for graph-based waypoint mapping and global
-            planning using the A* algorithm. Also developed navigation and collison
-            utility packages for planning and trajectory generation. Implementing
-            the YOLOv2 object detection model.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
- <!-- <footer class="footer">
-    <div class="content has-text-centered">
-      <p>
-        <a href="https://github.com/mmacneil/devfolio" target="_blank" class="icon has-text-primary">
-          <i class="fab fa-github"></i> <strong>devfolio</strong></a>
-      </p>
-    </div>
-</footer>-->
-
-  <script src="src/dist/js/bundle.js"></script>
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr>
+            <td style="padding:0px">
+              <br>
+              <p style="text-align:right;font-size:small;">
+                Thank you to <a href="https://jonbarron.info">Jon Barron</a> for the website template.
+              </p>
+            </td>
+          </tr>
+        </tbody></table>
+      </td>
+    </tr>
+  </table>
 </body>
 
 </html>
