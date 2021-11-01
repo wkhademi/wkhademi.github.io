@@ -21,7 +21,7 @@
                 <name>Wesley Khademi</name>
               </p>
               <p>
-                I am an incoming Ph.D. student at Oregon State University, where I will be advised by <a href="http://web.engr.oregonstate.edu/~lif/">Fuxin Li</a>.
+                I am a first-year Ph.D. student in Computer Science at Oregon State University, advised by <a href="http://web.engr.oregonstate.edu/~lif/">Fuxin Li</a>.
               </p>
               <p>
                 I received my bachelor's degree in Computer Science with a minor in Mathematics from California Polytechnic State University, San Luis Obispo. At Cal Poly, I worked
@@ -47,10 +47,11 @@
             <td style="padding:20px;width:100%;vertical-align:middle">
               <heading>Research</heading>
               <p>
-                My research interest is in developing intelligent systems that can understand and synthesize visual content through the combination of computer vision and machine learning. Currently my work spans topics such as generative modeling, implicit representations, and uncertainty estimation for solving tasks such as point cloud completion, 3D reconstruction, and view synthesis.
+                My research interests are in the fields of computer vision and machine learning. In particular, I am interested in
+                designing algorithms that directly process 3D data for understanding and reasoning about our world.
               </p>
               <p>
-                I am always interested in meeting and collaborating with new people who share common research interests as me. Please feel free to reach out to me via email to chat about previous, ongoing, or future work.
+                I am always interested in meeting and collaborating with new people who share common research interests as me. Please feel free to reach out to me via email to chat about previous or future work.
               </p>
             </td>
           </tr>
@@ -77,6 +78,49 @@
 
 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+            <tr onmouseout="pinns_stop()" onmouseover="pinns_start()">
+              <td style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <div class="two" id='pinns_image'>
+                    <img src='images/akhmediev_breather_timestep.jpg' width="160"></div>
+                  <img src='images/akhmediev_breather.jpg' width="160">
+                </div>
+                <script type="text/javascript">
+                  function pinns_start() {
+                    document.getElementById('pinns_image').style.opacity = "1";
+                  }
+
+                  function pinns_stop() {
+                    document.getElementById('pinns_image').style.opacity = "0";
+                  }
+                  pinns_stop()
+                </script>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="https://arxiv.org/pdf/2110.04693.pdf">
+                <papertitle>Neural Networks Enforcing Physical Symmetries in Nonlinear Dynamical Lattices: The Case Example of the Ablowitz-Ladik Model</papertitle>
+                </a>
+                <br>
+                Wei Zhu,
+                <strong>Wesley Khademi</strong>,
+                Efstathios G. Charalampidis,
+                Panayotis G. Kevrekidis.
+                <br>
+                <em>arXiv preprint</em>, 2021
+                <br>
+                <a href="https://arxiv.org/abs/2110.04693">arXiv</a>
+                /
+                <a href="data/s-pinns.bib">bibtex</a>
+                <p></p>
+                <p>We introduce symmetry-preserving, physics-informed neural networks (S-PINNs) motivated by symmetries
+                    that are ubiquitous to solutions of nonlinear dynamical lattices. Through the correlation of parity
+                    symmetries in both space and time of solutions to differential equations with their group equivariant
+                    representation, we construct group-equivariant NNs which respect spatio-temporal parity symmetry. Moreover,
+                    we adapt the proposed architecture to enforce different types of periodicity (or localization) of solutions
+                    to nonlinear dynamical lattices.</p>
+              </td>
+            </tr>
 
           <tr onmouseout="synthesis_stop()" onmouseover="synthesis_start()">
             <td style="padding:20px;width:25%;vertical-align:middle">
