@@ -21,7 +21,7 @@
                 <name>Wesley Khademi</name>
               </p>
               <p>
-                I am a third-year Ph.D. student in Computer Science at Oregon State University, advised by <a href="http://web.engr.oregonstate.edu/~lif/">Fuxin Li</a>.
+                I am a fourth-year Ph.D. student in Computer Science at Oregon State University, advised by <a href="http://web.engr.oregonstate.edu/~lif/">Fuxin Li</a>.
               </p>
               <p>
                 I received my bachelor's degree in Computer Science with a minor in Mathematics from California Polytechnic State University, San Luis Obispo. At Cal Poly, I worked
@@ -66,7 +66,10 @@
             <td style="padding:20px;width:100%;vertical-align:middle">
               <heading>News</heading>
               <p>
-                <strong>[03/2024]</strong> I will join Reality Labs Research, Meta, as a Research Scientist Intern for Summer 2024.  
+                <strong>[09/2024]</strong> Received Outstanding Reviewer Award at ECCV 2024. 
+              </p>
+              <p>
+                <strong>[06/2024]</strong> Joined Reality Labs Research, Meta, as a Research Scientist Intern for Summer & Fall 2024. 
               </p>
               <p>
                 <strong>[09/2023]</strong> Our paper "Diverse Shape Completion via Style Modulated Generative Adversarial Networks" was accepted at NeurIPS 2023. 
@@ -86,6 +89,49 @@
 
 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+          <tr onmouseout="disco_stop()" onmouseover="disco_start()">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <div class="one">
+                <div class="two" id='disco_image'>
+                  <img src='images/diverse_shape_completion_table.png' width="160"></div>
+                <img src='images/diverse_shape_completion_chair.png' width="160">
+              </div>
+              <script type="text/javascript">
+                function disco_start() {
+                  document.getElementById('disco_image').style.opacity = "1";
+                }
+
+                function disco_stop() {
+                  document.getElementById('disco_image').style.opacity = "0";
+                }
+                disco_stop()
+              </script>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="https://arxiv.org/abs/2311.11184">
+              <papertitle>Diverse Shape Completion via Style Modulated Generative Adversarial Networks</papertitle>
+              </a>
+              <br>
+              <strong>Wesley Khademi</strong>,
+              Fuxin Li.
+              <br>
+              <em>NeurIPS</em>, 2023
+              <br>
+              <a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/fa68ea2ff794ce792a688dec82c04f49-Paper-Conference.pdf">paper</a>
+              /
+              <a href="data/Shape_Completion_NeurIPS_2023_Submission-Supplemental-Camera-Ready.pdf">supplemental</a>
+              /
+              <a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/69948.png?t=1702007008.5640402">poster</a>
+              /
+              <a href="data/diverse-shape-completion.bib">bibtex</a>
+              <p></p>
+              <p>Shape completion aims to recover the full 3D geometry of an object from a partial observation. 
+                This problem is inherently multi-modal since there can be many ways to plausibly complete the missing 
+                regions of a shape. To model this ambiguity, we propose a novel conditional generative adversarial 
+                network that can produce many diverse plausible completions of a partially observed point cloud.</p>
+            </td>
+          </tr>
 
             <tr onmouseout="pinns_stop()" onmouseover="pinns_start()">
               <td style="padding:20px;width:25%;vertical-align:middle">
@@ -117,7 +163,7 @@
                 <br>
                 <em>Physica D: Nonlinear Phenomena</em>, 2022
                 <br>
-                <a href="https://arxiv.org/abs/2110.04693">arXiv</a>
+                <a href="https://arxiv.org/abs/2110.04693">paper</a>
                 /
                 <a href="data/s-pinns-journal.bib">bibtex</a>
                 <p></p>
@@ -206,7 +252,7 @@
               <br>
               <em>IEEE WACV</em>, 2021
               <br>
-              <a href="https://arxiv.org/abs/2002.09558">arXiv</a>
+              <a href="https://arxiv.org/abs/2002.09558">paper</a>
               /
               <a href="https://github.com/jonathanventura/self-supervised-poisson-gaussian">code</a>
               /
