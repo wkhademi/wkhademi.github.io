@@ -93,6 +93,48 @@
 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
+          <tr onmouseout="pbic_stop()" onmouseover="pbic_start()">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <div class="one">
+                <div class="two" id='pbic_image'>
+                  <video width="120" muted autoplay loop>
+                    <source src="images/scene_comp_video_side_by_side_scan2.mp4" type="video/mp4">
+                      Your browser does not support this video tag.</video>
+                <img src='images/instance-scene-completion.jpg' width="160">
+              </div>
+              <script type="text/javascript">
+                function pbic_start() {
+                  document.getElementById('pbic_image').style.opacity = "1";
+                }
+
+                function pbic_stop() {
+                  document.getElementById('pbic_image').style.opacity = "0";
+                }
+                pbic_stop()
+              </script>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="https://openreview.net/pdf?id=llSiIJosDj">
+              <papertitle>Point-based Instance Completion with Scene Constraints</papertitle>
+              </a>
+              <br>
+              <strong>Wesley Khademi</strong>,
+              Fuxin Li.
+              <br>
+              <em>ICLR</em>, 2025
+              <br>
+              <a href="https://wkhademi.github.io/point-based-instance-completion/">project page</a>
+              /
+              <a href="https://openreview.net/pdf?id=llSiIJosDj">paper</a>
+              <p></p>
+              <p>Recovering complete object information from partial observations of scenes can be helpful
+                for many tasks in robotics. In this pape, we extends point-based single object completion 
+                models to completing multiple objects in scenes, removing the need of canonical object poses 
+                and incorporating scene constraints from other objects/camera to prevent collision between 
+                completed objects.</p>
+            </td>
+          </tr>
+
           <tr onmouseout="disco_stop()" onmouseover="disco_start()">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
