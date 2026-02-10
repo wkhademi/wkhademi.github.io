@@ -49,8 +49,7 @@
               <p>
                 My research interests are in the fields of computer vision and machine learning. I am interested in exploring
                 how various visual modalities (i.e, RGB images, point clouds) can be leveraged to reason about and recreate our 3D world. 
-                In particular, my research includes topics such as 3D completion, 3D reconstruction, neural representations, and novel 
-                view synthesis.
+                In particular, my research includes topics such as 3D completion, 3D generation, 3D reconstruction, and neural rendering.
               </p>
               <p>
                 I am always interested in meeting and collaborating with new people who share common research interests as me. 
@@ -95,6 +94,49 @@
 
 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+          <tr onmouseout="eye_render_stop()" onmouseover="eye_render_start()">
+            <td style="padding-left:20px;padding-bottom:20px;padding-top:20px;padding-right:20px;width:25%;vertical-align:middle">
+              <div class="one">
+                <div class="two" id='eye_render_image'>
+                  <video width="160" muted autoplay loop>
+                    <source src="images/eye_render.mp4" type="video/mp4">
+                      Your browser does not support this video tag.</video>
+                </div>
+                <img src='images/eye_render.png' width="150">
+              </div>
+              <script type="text/javascript">
+                function eye_render_start() {
+                  document.getElementById('eye_render_image').style.opacity = "1";
+                }
+
+                function eye_render_stop() {
+                  document.getElementById('eye_render_image').style.opacity = "0";
+                }
+                eye_render_stop()
+              </script>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="">
+              <papertitle>Reconstructing Realistic and Relightable Eyes</papertitle>
+              </a>
+              <br>
+              <strong>Wesley Khademi</strong>,
+              Jogendra Nath Kundu, 
+              Yatong An,
+              Alexander Fix,
+              David Colmenares.
+              <br>
+              <em>WACV</em>, 2026
+              <br>
+              <a href="">paper</a>
+              <p></p>
+              <p>We design a hybrid (mesh + NeRF) relightable eye representation for reconstructing realistic and relightable eyes from light stage captures.
+                Our method supports novel viewpoint rendering and relighting under near-field illumination conditions commonly used in eye tracking (e.g.,
+                point lights and fringe projectors).
+              </p>
+            </td>
+          </tr>
 
           <tr onmouseout="pbic_stop()" onmouseover="pbic_start()">
             <td style="padding:20px;width:25%;vertical-align:middle">
@@ -299,7 +341,7 @@
               Guy Hagen,
               Jonathan Ventura.
               <br>
-              <em>IEEE WACV</em>, 2021
+              <em>WACV</em>, 2021
               <br>
               <a href="https://arxiv.org/abs/2002.09558">paper</a>
               /
