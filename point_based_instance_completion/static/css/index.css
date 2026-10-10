@@ -20,7 +20,7 @@ body {
 
 .teaser .hero-body {
   padding-top: 0;
-  padding-bottom: 3rem;
+  padding-bottom: 1rem;
 }
 
 .teaser {
@@ -124,6 +124,20 @@ body {
 }
 
 .results-carousel video {
+  margin: 0;
+}
+
+.results-grid-item {
+  overflow: hidden;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  padding: 0;
+  font-size: 0;
+}
+
+.results-grid-item video {
+  display: block;
+  width: 100%;
   margin: 0;
 }
 
