@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Reconstructing Realistic and Relightable Eyes.">
+  <meta name="keywords" content="Eye Reconstruction, Relighting, Neural Rendering, NeRF, Structured Light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reconstructing Realistic and Relightable Eyes</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Reconstructing Realistic and Relightable Eyes</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+                <b>WACV 2026</b>
+            </span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://wkhademi.github.io">Wesley Khademi</a><sup>1,*</sup>,</span>
+            <span class="author-block">
+              <a href="https://sites.google.com/view/jogendra/">Jogendra Nath Kundu</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/yatong-an-63b59963/">Yatong An</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/alexander-fix-615b65254/">Alexander Fix</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/dcolmena/">David Colmenares</a><sup>2</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Oregon State University,</span>
+            <span class="author-block"><sup>2</sup>Meta</span>
+          </div>
+
+          <div class="is-size-6 publication-authors">
+            <span class="author-block"><sup>*</sup>Work done during an internship at Meta</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://openaccess.thecvf.com/content/WACV2026/papers/Khademi_Reconstructing_Realistic_and_Relightable_Eyes_WACV_2026_paper.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <span class="link-block">
+                <a href="#video"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-video"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="subtitle has-text-centered">
+        Our model renders the eye from novel viewpoints, relights it under arbitrary point lights,
+        and simulates structured light fringe patterns on the eye.
+      </h2>
+      <div class="columns is-centered">
+        <div class="column is-two-thirds">
+          <div class="figure-grid cols-3">
+            <img src="./static/images/teaser/view_1.jpg" alt="Eye rendered from a novel viewpoint."/>
+            <img src="./static/images/teaser/light_1.jpg" alt="Eye rendered under novel lighting."/>
+            <img src="./static/images/teaser/sl_1.jpg" alt="Eye rendered with simulated structured light."/>
+            <img src="./static/images/teaser/view_2.jpg" alt="Eye rendered from a novel viewpoint."/>
+            <img src="./static/images/teaser/light_2.jpg" alt="Eye rendered under novel lighting."/>
+            <img src="./static/images/teaser/sl_2.jpg" alt="Eye rendered with simulated structured light."/>
+            <img src="./static/images/teaser/view_3.jpg" alt="Eye rendered from a novel viewpoint."/>
+            <img src="./static/images/teaser/light_3.jpg" alt="Eye rendered under novel lighting."/>
+            <img src="./static/images/teaser/sl_3.jpg" alt="Eye rendered with simulated structured light."/>
+            <p class="grid-label">Novel Viewpoint</p>
+            <p class="grid-label">Novel Lighting</p>
+            <p class="grid-label">Structured Light</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Accurately modeling the eye is a challenging task as it exhibits refraction and reflection
+            at the cornea, complex iris texture, and self-occlusion and shadowing due to eyelids and
+            eyelashes. To address these challenges, we present a system for learning a hybrid relightable
+            eye model which can be relit under near-field point lights. Our hybrid model leverages an
+            eyeball mesh for explicitly representing the cornea surface and the reflections on it while
+            learning the geometry and light transport of the periocular region and eye interior implicitly.
+            To account for refraction, we explicitly handle the refraction of camera rays using Snell's law
+            and predict the refraction of incident light rays using a neural network. Furthermore, we
+            propose an extension of our method which enables us to relight the eye using a fringe projector
+            to simulate structured light. Through experiments, we demonstrate that our method results in
+            higher fidelity rendering under novel viewpoint and lighting conditions, improves learned iris
+            geometry, and more accurately simulates structured light fringe patterns on the eye.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<!-- Novel Viewpoint -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Novel Viewpoint Rendering</h2>
+        <div class="section-overview content has-text-justified">
+          <p>
+            Our model renders the eye from viewpoints not seen during training while preserving fine detail.
+            It recovers detailed iris texture behind the refractive cornea, and the explicit eyeball mesh captures
+            the shape of the cornea and the reflections on it. Learning the periocular region implicitly further
+            allows our model to reconstruct thin geometric structures such as eyelashes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="relight-block">
+          <h3 class="title is-5 has-text-centered">Continuous Viewpoint Change</h3>
+          <div class="figure-grid relight-videos">
+            <video autoplay controls muted loop playsinline>
+              <source src="./static/videos/novel_view_1.mp4" type="video/mp4">
+            </video>
+            <video autoplay controls muted loop playsinline>
+              <source src="./static/videos/novel_view_2.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="relight-block">
+          <h3 class="title is-5 has-text-centered">Example Novel Viewpoints</h3>
+          <div class="subject-carousel">
+            <div class="carousel-slides">
+              <div class="carousel-slide figure-grid cols-3">
+                <img src="./static/images/novel_view/376780268258247_1.jpg" alt="Eye of subject 1 rendered from a novel viewpoint."/>
+                <img src="./static/images/novel_view/376780268258247_2.jpg" alt="Eye of subject 1 rendered from a novel viewpoint."/>
+                <img src="./static/images/novel_view/376780268258247_3.jpg" alt="Eye of subject 1 rendered from a novel viewpoint."/>
+              </div>
+              <div class="carousel-slide figure-grid cols-3" hidden>
+                <img src="./static/images/novel_view/927469592462190_1.jpg" alt="Eye of subject 2 rendered from a novel viewpoint."/>
+                <img src="./static/images/novel_view/927469592462190_2.jpg" alt="Eye of subject 2 rendered from a novel viewpoint."/>
+                <img src="./static/images/novel_view/927469592462190_3.jpg" alt="Eye of subject 2 rendered from a novel viewpoint."/>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button class="button is-small is-rounded carousel-prev" aria-label="Previous subject">
+                <span class="icon"><i class="fas fa-chevron-left"></i></span>
+              </button>
+              <div class="carousel-dots">
+                <button class="carousel-dot is-active" aria-label="Subject 1"></button>
+                <button class="carousel-dot" aria-label="Subject 2"></button>
+              </div>
+              <button class="button is-small is-rounded carousel-next" aria-label="Next subject">
+                <span class="icon"><i class="fas fa-chevron-right"></i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Relighting -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Relighting</h2>
+        <div class="section-overview content has-text-justified">
+          <p>
+            Because our model learns the light transport of the periocular region and eye interior, the eye can be
+            relit under arbitrary near-field point lights. To handle refraction at the cornea, we refract camera rays
+            using Snell's law and predict the refracted path of incident light rays with our Direct Illumination Ray
+            network. Below, we show subjects rendered under continuously changing illumination, at novel light
+            positions, and with an increasing number of point lights.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="relight-block">
+          <h3 class="title is-5 has-text-centered">Continuous Relighting</h3>
+          <div class="figure-grid relight-videos">
+            <video autoplay controls muted loop playsinline>
+              <source src="./static/videos/relight_1.mp4" type="video/mp4">
+            </video>
+            <video autoplay controls muted loop playsinline>
+              <source src="./static/videos/relight_2.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="relight-block">
+          <h3 class="title is-5 has-text-centered">Varying Light Position</h3>
+          <div class="subject-carousel">
+            <div class="carousel-slides">
+              <div class="carousel-slide figure-grid cols-3">
+                <img src="./static/images/novel_light/376780268258247_2.jpg" alt="Eye of subject 1 rendered under a novel light position."/>
+                <img src="./static/images/novel_light/376780268258247_4.jpg" alt="Eye of subject 1 rendered under a novel light position."/>
+                <img src="./static/images/novel_light/376780268258247_6.jpg" alt="Eye of subject 1 rendered under a novel light position."/>
+              </div>
+              <div class="carousel-slide figure-grid cols-3" hidden>
+                <img src="./static/images/novel_light/927469592462190_2.jpg" alt="Eye of subject 2 rendered under a novel light position."/>
+                <img src="./static/images/novel_light/927469592462190_4.jpg" alt="Eye of subject 2 rendered under a novel light position."/>
+                <img src="./static/images/novel_light/927469592462190_6.jpg" alt="Eye of subject 2 rendered under a novel light position."/>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button class="button is-small is-rounded carousel-prev" aria-label="Previous subject">
+                <span class="icon"><i class="fas fa-chevron-left"></i></span>
+              </button>
+              <div class="carousel-dots">
+                <button class="carousel-dot is-active" aria-label="Subject 1"></button>
+                <button class="carousel-dot" aria-label="Subject 2"></button>
+              </div>
+              <button class="button is-small is-rounded carousel-next" aria-label="Next subject">
+                <span class="icon"><i class="fas fa-chevron-right"></i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="relight-block">
+          <h3 class="title is-5 has-text-centered">Varying Number of Point Lights</h3>
+          <div class="subject-carousel">
+            <div class="carousel-slides">
+              <div class="carousel-slide figure-grid cols-3">
+                <img src="./static/images/relight/relight_1916461922124772_0.jpg" alt="Eye of subject 1 rendered under multiple point lights."/>
+                <img src="./static/images/relight/relight_1916461922124772_2.jpg" alt="Eye of subject 1 rendered under multiple point lights."/>
+                <img src="./static/images/relight/relight_1916461922124772_5.jpg" alt="Eye of subject 1 rendered under multiple point lights."/>
+              </div>
+              <div class="carousel-slide figure-grid cols-3" hidden>
+                <img src="./static/images/relight/relight_2210324292646172_0.jpg" alt="Eye of subject 2 rendered under multiple point lights."/>
+                <img src="./static/images/relight/relight_2210324292646172_2.jpg" alt="Eye of subject 2 rendered under multiple point lights."/>
+                <img src="./static/images/relight/relight_2210324292646172_5.jpg" alt="Eye of subject 2 rendered under multiple point lights."/>
+              </div>
+              <div class="carousel-slide figure-grid cols-3" hidden>
+                <img src="./static/images/relight/relight_1386920328881225_0.jpg" alt="Eye of subject 3 rendered under multiple point lights."/>
+                <img src="./static/images/relight/relight_1386920328881225_2.jpg" alt="Eye of subject 3 rendered under multiple point lights."/>
+                <img src="./static/images/relight/relight_1386920328881225_5.jpg" alt="Eye of subject 3 rendered under multiple point lights."/>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button class="button is-small is-rounded carousel-prev" aria-label="Previous subject">
+                <span class="icon"><i class="fas fa-chevron-left"></i></span>
+              </button>
+              <div class="carousel-dots">
+                <button class="carousel-dot is-active" aria-label="Subject 1"></button>
+                <button class="carousel-dot" aria-label="Subject 2"></button>
+                <button class="carousel-dot" aria-label="Subject 3"></button>
+              </div>
+              <button class="button is-small is-rounded carousel-next" aria-label="Next subject">
+                <span class="icon"><i class="fas fa-chevron-right"></i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Geometry -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Iris Geometry</h2>
+        <div class="section-overview content has-text-justified">
+          <p>
+            Without ground truth iris geometry, we evaluate how well the subject's gaze direction can be recovered
+            from our reconstructed iris. We fit a plane to the reconstructed iris and measure the angular error (AE)
+            between its normal (red arrow) and a reference optic axis from fitting the pose of our eye mesh (blue
+            arrow). Iris points are colored by depth along the optic axis. Without refraction (NR), the iris is
+            noticeably curved and takes on the shape of the cornea, while accounting for camera and light ray
+            refraction (CRR + LRR) yields a much flatter iris and improves gaze estimation by 3.5&deg;.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="geometry-labels">
+          <p class="grid-label">NR</p>
+          <p class="grid-label">CRR + LRR</p>
+        </div>
+        <div class="subject-carousel">
+          <div class="carousel-slides">
+            <div class="carousel-slide figure-grid geometry-grid">
+              <img src="./static/images/geometry/nr_f635710701.png" alt="Reconstructed iris without refraction (NR), subject 1."/>
+              <img src="./static/images/geometry/crr_lrr_f635710701.png" alt="Reconstructed iris with camera and light ray refraction (CRR + LRR), subject 1."/>
+            </div>
+            <div class="carousel-slide figure-grid geometry-grid" hidden>
+              <img src="./static/images/geometry/nr_f635711668.png" alt="Reconstructed iris without refraction (NR), subject 2."/>
+              <img src="./static/images/geometry/crr_lrr_f635711668.png" alt="Reconstructed iris with camera and light ray refraction (CRR + LRR), subject 2."/>
+            </div>
+            <div class="carousel-slide figure-grid geometry-grid" hidden>
+              <img src="./static/images/geometry/nr_f635712812.png" alt="Reconstructed iris without refraction (NR), subject 3."/>
+              <img src="./static/images/geometry/crr_lrr_f635712812.png" alt="Reconstructed iris with camera and light ray refraction (CRR + LRR), subject 3."/>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="button is-small is-rounded carousel-prev" aria-label="Previous subject">
+              <span class="icon"><i class="fas fa-chevron-left"></i></span>
+            </button>
+            <div class="carousel-dots">
+              <button class="carousel-dot is-active" aria-label="Subject 1"></button>
+              <button class="carousel-dot" aria-label="Subject 2"></button>
+              <button class="carousel-dot" aria-label="Subject 3"></button>
+            </div>
+            <button class="button is-small is-rounded carousel-next" aria-label="Next subject">
+              <span class="icon"><i class="fas fa-chevron-right"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Structured Light -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Structured Light Simulation</h2>
+        <div class="section-overview content has-text-justified">
+          <p>
+            We extend our method to relight the eye with a fringe projector to simulate structured light. To
+            evaluate our simulation, we capture the same subject with both our light stage and a structured light rig
+            and compare real and simulated fringe patterns. We compute the wrapped phase using a 3-step phase-shift
+            profilometry (PSP) method and compare cross sections of the real and simulated phase. Ignoring refraction
+            (NR) or modeling only camera ray refraction (CRR) leads to blurred and warped fringes, while our full
+            pipeline (CRR + LRR) recovers the fringe pattern with minimal distortion and produces the most accurate
+            phase.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="sl-table">
+          <table class="table">
+            <thead>
+              <tr><th></th><th>NR</th><th>CRR</th><th>CRR + LRR</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>Angular Error</th><td>8.65</td><td><b>5.09</b></td><td>5.12</td></tr>
+            </tbody>
+          </table>
+          <p class="figure-caption">
+            Absolute error between simulated and real phase averaged over different cross sections of the iris.
+          </p>
+        </div>
+
+        <div class="sl-figure mb-0">
+          <span></span>
+          <p class="sl-col-label">(a) Structured Light</p>
+          <p class="sl-col-label">(b) Wrapped Phase</p>
+          <p class="sl-col-label">(c) Phase Cross Section</p>
+          <p class="sl-row-label">Real Capture</p>
+          <img src="./static/images/structured_light/real_sl.jpg" alt="Structured light fringe pattern from the real capture."/>
+          <img src="./static/images/structured_light/real_phase.jpg" alt="Wrapped phase from the real capture."/>
+          <span></span>
+          <p class="sl-row-label">NR</p>
+          <img src="./static/images/structured_light/nr_sl.jpg" alt="Structured light fringe pattern from the model without refraction (NR)."/>
+          <img src="./static/images/structured_light/nr_phase.jpg" alt="Wrapped phase from the model without refraction (NR)."/>
+          <img src="./static/images/structured_light/nr_cross_section.jpg" alt="Cross section of real vs. simulated wrapped phase for the model without refraction (NR)."/>
+          <p class="sl-row-label">CRR</p>
+          <img src="./static/images/structured_light/crr_sl.jpg" alt="Structured light fringe pattern from the model with camera ray refraction (CRR)."/>
+          <img src="./static/images/structured_light/crr_phase.jpg" alt="Wrapped phase from the model with camera ray refraction (CRR)."/>
+          <img src="./static/images/structured_light/crr_cross_section.jpg" alt="Cross section of real vs. simulated wrapped phase for the model with camera ray refraction (CRR)."/>
+          <p class="sl-row-label">CRR + LRR</p>
+          <img src="./static/images/structured_light/crr_lrr_sl.jpg" alt="Structured light fringe pattern from the model with camera and light ray refraction (CRR + LRR)."/>
+          <img src="./static/images/structured_light/crr_lrr_phase.jpg" alt="Wrapped phase from the model with camera and light ray refraction (CRR + LRR)."/>
+          <img src="./static/images/structured_light/crr_lrr_cross_section.jpg" alt="Cross section of real vs. simulated wrapped phase for the model with camera and light ray refraction (CRR + LRR)."/>
+        </div>
+        <p class="figure-caption has-text-centered">
+          (a) Comparison of real and simulated structured light. (b) Wrapped phase computed using a
+          3-step PSP method. (c) Cross section comparison of the real and simulated wrapped phase.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Paper video. -->
+<section class="section has-background-light" id="video">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <video controls playsinline preload="metadata" width="100%"
+               poster="./static/images/video_poster.jpg">
+          <source src="./static/videos/video.mp4"
+                  type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+<!--/ Paper video. -->
+
+
+<!--/ BibTeX. -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{khademi2026reconstructing,
+      title={Reconstructing Realistic and Relightable Eyes},
+      author={Khademi, Wesley and Kundu, Jogendra Nath and An, Yatong and Fix, Alexander and Colmenares, David},
+      booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+      year={2026}
+    }</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="https://openaccess.thecvf.com/content/WACV2026/papers/Khademi_Reconstructing_Realistic_and_Relightable_Eyes_WACV_2026_paper.pdf">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/wkhademi" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            We thank the <a href="https://nerfies.github.io">Nerfies</a> authors for providing us with this <a href="https://github.com/nerfies/nerfies.github.io">website template</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.subject-carousel').forEach(function (carousel) {
+    var slides = carousel.querySelectorAll('.carousel-slide');
+    var dots = carousel.querySelectorAll('.carousel-dot');
+    var current = 0;
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) { slide.hidden = i !== current; });
+      dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === current); });
+    }
+
+    carousel.querySelector('.carousel-prev').addEventListener('click', function () { show(current - 1); });
+    carousel.querySelector('.carousel-next').addEventListener('click', function () { show(current + 1); });
+    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); }); });
+  });
+</script>
+
+</body>
+</html>
