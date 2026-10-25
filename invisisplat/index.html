@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Splatting the Invisible: Geometry and Appearance Scene Completion from Sparse Views.">
+  <meta name="keywords" content="Scene Completion, Gaussian Splatting, Sparse View Reconstruction, Novel View Synthesis">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splatting the Invisible: Geometry and Appearance Scene Completion from Sparse Views</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Splatting the Invisible: Geometry and Appearance Scene Completion from Sparse Views</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+                <b>NeurIPS 2026</b>
+            </span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://wkhademi.github.io">Wesley Khademi</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://web.engr.oregonstate.edu/~lif/">Fuxin Li</a><sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Oregon State University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. TODO: add paper link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv Link.
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/XXXX.XXXXX"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              -->
+              <!-- Video Link.
+              <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=XXXXXXXXXXX"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+              -->
+              <!-- Code Link. TODO: add code link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TODO: add teaser video to ./static/videos/teaser.mp4 and update the caption. -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="subtitle has-text-centered">
+        Our method completes both the geometry and appearance of unobserved scene regions from sparse input views.
+      </h2>
+      <video id="teaser" autoplay muted loop playsinline height="100%">
+        <source src="./static/videos/teaser.mp4"
+                type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Novel view synthesis methods such as 3D Gaussian Splatting degrade under sparse-view settings,
+            suffering from an inability to extrapolate beyond observed regions. To enable high fidelity
+            reconstruction and rendering from sparse views, inpainting of sparsely observed areas and
+            completion of occluded regions is required. Unlike existing approaches that perform these tasks
+            using 2D inpainting diffusion models or geometric-only 3D completion models, we propose a fully
+            3D scene completion framework, called <b>InvisiSplat</b>, that performs geometry and appearance
+            completion directly in 3D. Our method consists of a Gaussian Splat VAE which learns a sparse
+            point cloud latent space that predicts Gaussian Splat parameters from the latents, as well as a
+            two-step flow model that learns to generate samples conditioned on the point cloud latents,
+            different from other approaches that use tokens without 3D coordinates. Our flow model utilizes
+            alternating local 3D attention and global attention, which balances the needs for precise local
+            geometry and large-scale spatial context. Across several datasets, we demonstrate that our method
+            produces 33% - 82% higher fidelity 3D geometry over prior work while attaining competitive
+            performance on appearance metrics when compared to existing approaches.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+    <!-- Paper video.
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/XXXXXXXXXXX?rel=0&amp;showinfo=0"
+                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    -->
+    <!--/ Paper video. -->
+  </div>
+</section>
+
+
+<!-- ScanNet++ Results -->
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered mb-4">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">ScanNet++ Results</h2>
+        </div>
+      </div>
+    </div>
+    <div class="container is-max-desktop">
+      <div class="scene-carousel">
+        <div class="results-labels">
+          <span>Partial Input</span>
+          <span>RGB</span>
+          <span>Depth</span>
+          <span>Normals</span>
+        </div>
+        <div class="carousel-slides">
+          <div class="carousel-slide">
+            <video autoplay muted loop playsinline>
+              <source src="./static/videos/09c1414f1b.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/3f15a9266d.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/45b0dac5e3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/5942004064.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/6115eddb86.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/fb5a96b1a2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/825d228aec.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/a24f64f7fb.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/acd95847c5.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/bcd2436daf.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="button is-small is-rounded carousel-prev" aria-label="Previous scene">
+            <span class="icon"><i class="fas fa-chevron-left"></i></span>
+          </button>
+          <div class="carousel-dots">
+            <button class="carousel-dot is-active" aria-label="Scene 1"></button>
+            <button class="carousel-dot" aria-label="Scene 2"></button>
+            <button class="carousel-dot" aria-label="Scene 3"></button>
+            <button class="carousel-dot" aria-label="Scene 4"></button>
+            <button class="carousel-dot" aria-label="Scene 5"></button>
+            <button class="carousel-dot" aria-label="Scene 6"></button>
+            <button class="carousel-dot" aria-label="Scene 7"></button>
+            <button class="carousel-dot" aria-label="Scene 8"></button>
+            <button class="carousel-dot" aria-label="Scene 9"></button>
+            <button class="carousel-dot" aria-label="Scene 10"></button>
+          </div>
+          <button class="button is-small is-rounded carousel-next" aria-label="Next scene">
+            <span class="icon"><i class="fas fa-chevron-right"></i></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Replica Results -->
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered mb-4">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Replica Results</h2>
+        </div>
+      </div>
+    </div>
+    <div class="container is-max-desktop">
+      <div class="scene-carousel">
+        <div class="results-labels">
+          <span>Partial Input</span>
+          <span>RGB</span>
+          <span>Depth</span>
+          <span>Normals</span>
+        </div>
+        <div class="carousel-slides">
+          <div class="carousel-slide">
+            <video autoplay muted loop playsinline>
+              <source src="./static/videos/replica_scene_002.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/replica_scene_000.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/replica_scene_001.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/replica_apartment_1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/replica_office_2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-slide" hidden>
+            <video muted loop playsinline preload="none">
+              <source src="./static/videos/replica_office_4.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="button is-small is-rounded carousel-prev" aria-label="Previous scene">
+            <span class="icon"><i class="fas fa-chevron-left"></i></span>
+          </button>
+          <div class="carousel-dots">
+            <button class="carousel-dot is-active" aria-label="Scene 1"></button>
+            <button class="carousel-dot" aria-label="Scene 2"></button>
+            <button class="carousel-dot" aria-label="Scene 3"></button>
+            <button class="carousel-dot" aria-label="Scene 4"></button>
+            <button class="carousel-dot" aria-label="Scene 5"></button>
+            <button class="carousel-dot" aria-label="Scene 6"></button>
+          </div>
+          <button class="button is-small is-rounded carousel-next" aria-label="Next scene">
+            <span class="icon"><i class="fas fa-chevron-right"></i></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Point Cloud Viewer -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Interactive Point Cloud Viewer</h2>
+        <div class="content">
+          <p>
+            Drag to rotate, scroll to zoom, and right-drag to pan.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="pc-viewer-block">
+      <div class="pc-toggles">
+        <button class="button is-small is-rounded is-dark pc-toggle" data-layer="input" aria-pressed="true">Partial Input</button>
+        <button class="button is-small is-rounded is-dark pc-toggle" data-layer="completion" aria-pressed="true">Completion</button>
+      </div>
+      <div class="pc-viewer">
+        <div class="pc-loading">Loading...</div>
+      </div>
+      <div class="carousel-controls">
+        <button class="button is-small is-rounded carousel-prev" aria-label="Previous scene">
+          <span class="icon"><i class="fas fa-chevron-left"></i></span>
+        </button>
+        <div class="carousel-dots">
+          <button class="carousel-dot is-active" data-scene="09c1414f1b" aria-label="Scene 1"></button>
+          <button class="carousel-dot" data-scene="3f15a9266d" aria-label="Scene 2"></button>
+          <button class="carousel-dot" data-scene="45b0dac5e3" aria-label="Scene 3"></button>
+          <button class="carousel-dot" data-scene="5942004064" aria-label="Scene 4"></button>
+          <button class="carousel-dot" data-scene="6115eddb86" aria-label="Scene 5"></button>
+          <button class="carousel-dot" data-scene="825d228aec" aria-label="Scene 6"></button>
+          <button class="carousel-dot" data-scene="a24f64f7fb" aria-label="Scene 7"></button>
+          <button class="carousel-dot" data-scene="replica_scene_002" aria-label="Scene 8"></button>
+          <button class="carousel-dot" data-scene="replica_scene_000" aria-label="Scene 9"></button>
+          <button class="carousel-dot" data-scene="replica_scene_001" aria-label="Scene 10"></button>
+        </div>
+        <button class="button is-small is-rounded carousel-next" aria-label="Next scene">
+          <span class="icon"><i class="fas fa-chevron-right"></i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--/ BibTeX. -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{khademi2026splatting,
+      title={Splatting the Invisible: Geometry and Appearance Scene Completion from Sparse Views},
+      author={Khademi, Wesley and Li, Fuxin},
+      booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+      year={2026}
+    }</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <!-- TODO: add paper link. -->
+      <a class="icon-link"
+         href="#">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/wkhademi" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            We thank the <a href="https://nerfies.github.io">Nerfies</a> authors for providing us with this <a href="https://github.com/nerfies/nerfies.github.io">website template</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.scene-carousel').forEach(function (carousel) {
+    var slides = carousel.querySelectorAll('.carousel-slide');
+    var dots = carousel.querySelectorAll('.carousel-dot');
+    var current = 0;
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var video = slide.querySelector('video');
+        slide.hidden = i !== current;
+        if (i === current) {
+          video.currentTime = 0;
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+      dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === current); });
+    }
+
+    carousel.querySelector('.carousel-prev').addEventListener('click', function () { show(current - 1); });
+    carousel.querySelector('.carousel-next').addEventListener('click', function () { show(current + 1); });
+    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); }); });
+  });
+</script>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+
+  var block = document.querySelector('.pc-viewer-block');
+  var container = block.querySelector('.pc-viewer');
+  var loadingLabel = block.querySelector('.pc-loading');
+  var dots = block.querySelectorAll('.carousel-dot');
+  var toggles = block.querySelectorAll('.pc-toggle');
+
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0xffffff);
+  container.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.01, 200);
+  var controls = new OrbitControls(camera, renderer.domElement);
+  controls.addEventListener('change', render);
+
+  var loader = new PLYLoader();
+  var cache = {};
+  var layers = { input: null, completion: null };
+  var visible = { input: true, completion: true };
+  var current = 0;
+
+  function render() {
+    renderer.render(scene, camera);
+  }
+
+  function resize() {
+    var width = container.clientWidth;
+    var height = container.clientHeight;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    render();
+  }
+
+  function makePoints(geometry) {
+    var material = new THREE.PointsMaterial({ size: 0.03, vertexColors: true });
+    return new THREE.Points(geometry, material);
+  }
+
+  function loadScene(id) {
+    if (!cache[id]) {
+      var base = './static/pointclouds/' + id + '/';
+      cache[id] = Promise.all([
+        loader.loadAsync(base + 'input.ply'),
+        loader.loadAsync(base + 'completion.ply'),
+      ]).then(function (geometries) {
+        return { input: makePoints(geometries[0]), completion: makePoints(geometries[1]) };
+      });
+    }
+    return cache[id];
+  }
+
+  function frameCamera(points) {
+    points.geometry.computeBoundingBox();
+    var box = points.geometry.boundingBox;
+    var center = box.getCenter(new THREE.Vector3());
+    var direction = new THREE.Vector3(0.6, 1.0, 0.8).normalize();
+    var corners = [];
+    [box.min.x, box.max.x].forEach(function (x) {
+      [box.min.y, box.max.y].forEach(function (y) {
+        [box.min.z, box.max.z].forEach(function (z) { corners.push(new THREE.Vector3(x, y, z)); });
+      });
+    });
+
+    function placeCamera(distance) {
+      camera.position.copy(center).addScaledVector(direction, distance);
+      camera.lookAt(center);
+      camera.updateMatrixWorld();
+    }
+
+    // closest distance at which every corner of the box is inside the view, with a small margin
+    var near = 0;
+    var far = 4 * box.getSize(new THREE.Vector3()).length();
+    for (var i = 0; i < 30; i++) {
+      var distance = (near + far) / 2;
+      placeCamera(distance);
+      var fits = corners.every(function (corner) {
+        var p = corner.clone().project(camera);
+        return p.z < 1 && Math.abs(p.x) <= 0.9 && Math.abs(p.y) <= 0.9;
+      });
+      if (fits) far = distance; else near = distance;
+    }
+    placeCamera(far);
+    controls.target.copy(center);
+    controls.update();
+  }
+
+  function show(index) {
+    current = (index + dots.length) % dots.length;
+    dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === current); });
+    var requested = current;
+    var id = dots[current].dataset.scene;
+    loadingLabel.textContent = 'Loading...';
+    loadingLabel.hidden = false;
+    loadScene(id).then(function (loaded) {
+      if (requested !== current) return;
+      ['input', 'completion'].forEach(function (name) {
+        if (layers[name]) scene.remove(layers[name]);
+        layers[name] = loaded[name];
+        layers[name].visible = visible[name];
+        scene.add(layers[name]);
+      });
+      frameCamera(loaded.completion);
+      loadingLabel.hidden = true;
+      render();
+    }).catch(function () {
+      // allow a retry the next time this scene is selected
+      delete cache[id];
+      if (requested !== current) return;
+      // browsers block fetching local files, so the page has to be served over HTTP (e.g., GitHub Pages)
+      loadingLabel.textContent = location.protocol === 'file:'
+        ? 'Point clouds cannot be loaded from a page opened as a local file. Serve the site over HTTP to view them.'
+        : 'Could not load this scene.';
+    });
+  }
+
+  toggles.forEach(function (toggle) {
+    toggle.addEventListener('click', function () {
+      var name = toggle.dataset.layer;
+      visible[name] = !visible[name];
+      toggle.classList.toggle('is-dark', visible[name]);
+      toggle.setAttribute('aria-pressed', visible[name]);
+      if (layers[name]) layers[name].visible = visible[name];
+      render();
+    });
+  });
+
+  block.querySelector('.carousel-prev').addEventListener('click', function () { show(current - 1); });
+  block.querySelector('.carousel-next').addEventListener('click', function () { show(current + 1); });
+  dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); }); });
+
+  new ResizeObserver(resize).observe(container);
+
+  // only download the first scene once the viewer is scrolled into view
+  var observer = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      observer.disconnect();
+      show(0);
+    }
+  }, { rootMargin: '200px' });
+  observer.observe(container);
+</script>
+
+</body>
+</html>
