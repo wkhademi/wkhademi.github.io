@@ -49,7 +49,7 @@
             <div class="publication-links">
               <!-- PDF Link. TODO: add paper link. -->
               <span class="link-block">
-                <a href="#"
+                <a href="https://arxiv.org/pdf/2612.00753v1"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -81,7 +81,7 @@
               -->
               <!-- Code Link. TODO: add code link. -->
               <span class="link-block">
-                <a href="#"
+                <a href="https://github.com/wkhademi/InvisiSplat"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fab fa-github"></i>
@@ -102,9 +102,9 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <h2 class="subtitle has-text-centered">
+      <!-- <h2 class="subtitle has-text-centered">
         Our method completes both the geometry and appearance of unobserved scene regions from sparse input views.
-      </h2>
+      </h2> -->
       <video id="teaser" autoplay muted loop playsinline height="100%">
         <source src="./static/videos/teaser.mp4"
                 type="video/mp4">
@@ -114,7 +114,7 @@
 </section>
 
 
-<section class="section">
+<section class="section has-background-light">
   <div class="container is-max-desktop">
     <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
@@ -154,6 +154,61 @@
     </div>
     -->
     <!--/ Paper video. -->
+  </div>
+</section>
+
+
+<!-- InvisiSplat Framework -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">InvisiSplat Framework</h2>
+        <img src="./static/images/pipeline.svg"
+             alt="InvisiSplat pipeline: partial point cloud and RGBD views are encoded, a point flow model generates sparse complete geometry, a latent flow model generates per-point appearance features, and a decoder predicts Gaussian Splat parameters."
+             style="width: 100%; height: auto;">
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>
+            Given a sparse set of posed RGB-D views, InvisiSplat performs scene completion entirely in 3D,
+            predicting the complete geometry and appearance of the scene as a set of Gaussian Splats.
+          </p>
+          <p>
+            The pipeline has four steps:
+          </p>
+          <ol>
+            <li>
+              <b>Encode observed information.</b> The input views are lifted to a partial point cloud and
+              encoded by our Gaussian Splat VAE encoder &#8496;. The result is a point cloud latent with
+              explicit 3D coordinates and a feature for each point. DINOv2 features from the RGB images are
+              also backprojected to 3D, which brings in appearance and semantic information learned from
+              large-scale 2D pre-training. These two featurized point clouds condition both flow models.
+            </li>
+            <li>
+              <b>Sparse complete geometry generation.</b> A point flow model turns a Gaussian noise point
+              cloud into a sparse point cloud of the complete scene, using optimal transport flow matching.
+            </li>
+            <li>
+              <b>Latent feature generation.</b> A structured latent flow model attaches noise to each point
+              of the predicted geometry and denoises it into per-point appearance latents.
+            </li>
+            <li>
+              <b>Gaussian Splat decoding.</b> The pretrained VAE decoder decodes the structured latents into
+              2D Gaussian Splat parameters for each point, enabling the scene to be rendered from any
+              viewpoint.
+            </li>
+          </ol>
+          <p>
+            Both flow models use our <b>Local-Global Flow Transformer</b>, which alternates global
+            attention with local 3D attention over point neighborhoods to capture both scene-level
+            structure and fine geometric detail.
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -214,17 +269,7 @@
           </div>
           <div class="carousel-slide" hidden>
             <video muted loop playsinline preload="none">
-              <source src="./static/videos/a24f64f7fb.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="carousel-slide" hidden>
-            <video muted loop playsinline preload="none">
               <source src="./static/videos/acd95847c5.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="carousel-slide" hidden>
-            <video muted loop playsinline preload="none">
-              <source src="./static/videos/bcd2436daf.mp4" type="video/mp4">
             </video>
           </div>
         </div>
@@ -241,8 +286,6 @@
             <button class="carousel-dot" aria-label="Scene 6"></button>
             <button class="carousel-dot" aria-label="Scene 7"></button>
             <button class="carousel-dot" aria-label="Scene 8"></button>
-            <button class="carousel-dot" aria-label="Scene 9"></button>
-            <button class="carousel-dot" aria-label="Scene 10"></button>
           </div>
           <button class="button is-small is-rounded carousel-next" aria-label="Next scene">
             <span class="icon"><i class="fas fa-chevron-right"></i></span>
@@ -353,15 +396,14 @@
         </button>
         <div class="carousel-dots">
           <button class="carousel-dot is-active" data-scene="09c1414f1b" aria-label="Scene 1"></button>
+          <button class="carousel-dot" data-scene="replica_scene_002" aria-label="Scene 1"></button>
           <button class="carousel-dot" data-scene="3f15a9266d" aria-label="Scene 2"></button>
-          <button class="carousel-dot" data-scene="45b0dac5e3" aria-label="Scene 3"></button>
-          <button class="carousel-dot" data-scene="5942004064" aria-label="Scene 4"></button>
-          <button class="carousel-dot" data-scene="6115eddb86" aria-label="Scene 5"></button>
-          <button class="carousel-dot" data-scene="825d228aec" aria-label="Scene 6"></button>
-          <button class="carousel-dot" data-scene="a24f64f7fb" aria-label="Scene 7"></button>
-          <button class="carousel-dot" data-scene="replica_scene_002" aria-label="Scene 8"></button>
-          <button class="carousel-dot" data-scene="replica_scene_000" aria-label="Scene 9"></button>
-          <button class="carousel-dot" data-scene="replica_scene_001" aria-label="Scene 10"></button>
+          <button class="carousel-dot" data-scene="replica_scene_000" aria-label="Scene 3"></button>
+          <button class="carousel-dot" data-scene="6115eddb86" aria-label="Scene 4"></button>
+          <button class="carousel-dot" data-scene="replica_scene_001" aria-label="Scene 5"></button>
+          <button class="carousel-dot" data-scene="5942004064" aria-label="Scene 6"></button>
+          <button class="carousel-dot" data-scene="45b0dac5e3" aria-label="Scene 7"></button>
+          <button class="carousel-dot" data-scene="825d228aec" aria-label="Scene 8"></button>
         </div>
         <button class="button is-small is-rounded carousel-next" aria-label="Next scene">
           <span class="icon"><i class="fas fa-chevron-right"></i></span>
